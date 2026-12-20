@@ -1,0 +1,23 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const root=require('node:path').resolve(__dirname,'..');
+test('shop business rules',()=>{
+const M=require(root+'/model.js'), S=require(root+'/shop.js'), B=require(root+'/backup.js');
+const date='2026-12-20', payment=(amount,date,method='Cash')=>({amount,date,method});
+const order=(id,o)=>({id,customer:'Abena',description:'Cake',due:'2026-12-13',status:'completed',fulfillment:'pickup',pickupTime:'15:00',deliveryTime:'',phone:'',note:'',paymentPromise:'',total:30000, currency:'GHS',sample:false,payments:[],...o});
+const split=order('split',{placedOn:'2026-12-11',completedOn:'2026-12-13',payments:[payment(10000,'2026-12-11'),payment(20000,'2026-12-14')]});
+const old=order('old',{description:'Old receipt',payments:[payment(5000,'2026-12-07')]});
+const usd=order('usd',{placedOn:'2026-12-16',completedOn:'2026-12-17',description:'USD order',currency:'USD',payments:[payment(30000,'2026-12-16')]});
+const sample=order('sample',{sample:true,placedOn:'2026-12-16',completedOn:'2026-12-17',payments:[payment(30000,'2026-12-16')]});
+const orders=[split,old,usd,sample];
+const range=S.newRange(date,'week');
+assert.deepEqual(range,{start:'2026-12-14',end:date,previous:'2026-12-07',previousEnd:'2026-12-13',comparisonEnd:date});
+const current=k=>S.listFor(orders,'GHS',range.start,range.end,date,k).reduce((x,y)=>x+y.value,0);
+assert.equal(current('cash'),20000);
+assert.equal(current('booked'),0);
+assert.equal(current('handed'),0);
+assert.equal(S.listFor(orders,'USD',range.start,range.end,date,'cash')[0].value,30000);
+assert.equal(S.newRange('2027-03-31','month').previousEnd,'2027-02-28');
+assert.equal(S.newRange('2028-02-29','year').previous,'2027-01-01');
+assert.equal(B.merge([],orders,M.validateOrder).added,4);
+});

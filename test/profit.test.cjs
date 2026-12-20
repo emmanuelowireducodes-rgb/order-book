@@ -1,0 +1,27 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const root=require('node:path').resolve(__dirname,'..');
+test('profit business rules',()=>{
+const M=require(root+'/model.js'), S=require(root+'/shop.js'), C=require(root+'/catalog.js');
+const today='2026-12-20';
+const order=(opts={})=>({id:'costed',customer:'Example seller test',description:'Example cake',due:'2026-12-17',status:'completed',fulfillment:'pickup',pickupTime:'15:00',deliveryTime:'',phone:'',note:'',paymentPromise:'',total:10000,costTotal:6000,currency:'GHS',sample:false,placedOn:'2026-12-17',completedOn:'2026-12-17',payments:[{amount:2000,date:'2026-12-17',method:'MoMo'}],...opts});
+const prior=order({id:'earlier',customer:'Earlier example',due:'2026-12-07',placedOn:'2026-12-07',completedOn:'2026-12-07',total:9000,costTotal:6000,payments:[{amount:9000,date:'2026-12-07',method:'Cash'}]});
+const futurePay=order({payments:[{amount:2000,date:'2026-12-17',method:'MoMo'},{amount:4000,date:'2026-12-22',method:'Cash'}]});
+const report=(rows,kind)=>S.listFor(rows,'GHS','2026-12-14',today,today,kind).reduce((a,x)=>a+x.value,0);
+assert.equal(report([futurePay],'gross'),4000);
+assert.equal(report([futurePay],'grossCash'),-4000);
+assert.equal(report([futurePay],'grossOwed'),8000);
+const nocost=order({id:'legacy',costTotal:undefined});
+assert.equal(report([nocost],'missingCost'),1);assert.equal(report([nocost],'gross'),0);
+assert.equal(report([order({cancelledOn:today})],'gross'),0);
+assert.equal(report([order({status:'open',completedOn:undefined})],'gross'),0);
+assert.equal(S.newRange('2027-03-31','month').comparisonEnd,'2027-03-28');
+assert.equal(S.groups('2026-12-01',today,'month').length,3);
+assert.equal(S.groups('2026-01-01',today,'year').length,12);
+const saved={id:'sku-1',name:'Cupcakes',cost:1500,price:2500,currency:'GHS',archived:false};
+assert.deepEqual(C.unpack(C.pack([order()], [saved])).products,[saved]);
+assert.deepEqual(C.unpack([order()]).products,[]);
+assert.equal(C.merge([saved],[{...saved,cost:10}])[0].cost,1500);
+assert.throws(()=>C.unpack(C.pack([order()],[saved]).concat(C.pack([],[saved]))));
+assert(!M.validateOrder(order({costTotal:-1})));
+});
