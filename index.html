@@ -1,0 +1,80 @@
+<!doctype html><html lang="en-GH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f5ec">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Order Book</title>
+<link rel="stylesheet" href="style.css"><script src="model.js" defer></script><script src="shop.js" defer></script><script src="ledger.js" defer></script><script src="catalog.js" defer></script><script src="backup.js" defer></script><script src="legal-copy.js" defer></script><script src="app.js" defer></script>
+<script src="launch.js" defer></script></head><body>
+<div id="launch-splash" class="launch-splash seller receipt-splash launch-pending" aria-hidden="true">
+ <div class="receipt-launch-content">
+  <div class="original-brand-stage">
+   <span class="original-brand-halo"></span>
+   <img class="original-brand-mark" src="brand-icon.png" width="132" height="132" alt="">
+  </div>
+  <p class="receipt-launch-title">Order Book</p>
+  <p class="receipt-launch-subtitle">Orders, payments and deliveries.</p>
+ </div>
+</div>
+<div class="shell">
+ <header class="top">
+  <div class="brand">
+   <span class="mark launch-mark" aria-hidden="true"><img src="brand-icon.png" width="33" height="33" alt=""></span>
+   <div><strong>Order Book</strong><small>Seller’s desk</small></div>
+  </div>
+  <button id="about" class="icon-btn" type="button" aria-label="About Order Book">ⓘ</button>
+ </header>
+ <p id="storage-warning" class="warning" role="alert" hidden></p>
+ <main>
+ <div class="intro"><p id="day" class="smallcap"></p><h1>Your order book.</h1></div>
+ <section id="automatic-counts-notice" class="metrics automatic-counts-notice" aria-labelledby="automatic-counts-title" hidden>
+  <h2 id="automatic-counts-title">A note on usage counts</h2>
+  <p class="hint">This version sends basic feature counts automatically, including the currency code for new orders. They don’t include customer details or an ID that follows this installation. A separate setting in About lets you share usage with a random app ID if you choose.</p>
+  <div class="legal-buttons"><button id="dismiss-counts-notice" type="button" class="secondary">Got it</button><button id="notice-privacy" type="button" class="secondary">Read privacy policy</button></div>
+ </section>
+ <section class="ledger" aria-label="Order summary">
+  <div><p>Pickups &amp; deliveries today</p><strong id="today-count">0</strong><span id="overdue-count">None overdue</span></div>
+  <div><p>Unpaid balance</p><strong id="balance">GH₵0.00</strong><span id="unpaid-count">0 orders</span></div>
+ </section>
+ <div id="backup-status" class="backup-status" hidden>
+  <button id="last-backup" type="button" aria-label="Open Backup & restore"></button>
+  <span id="backup-newer" hidden>Newer changes</span>
+ </div>
+ <div class="order-search">
+  <label class="sr-only" for="order-search">Search all orders</label>
+  <input id="order-search" type="search" placeholder="Search name, phone or item" maxlength="100" autocomplete="off">
+  <button id="clear-search" type="button" hidden aria-label="Clear search">×</button>
+ </div>
+ <div class="reminders-entry"><button type="button" id="reminders-hub" class="secondary">Reminders <span id="reminders-count" hidden></span></button><button type="button" id="my-shop" class="secondary">My Shop</button></div>
+ <nav aria-label="Filter orders" class="filters preview-nav">
+  <div class="date-tabs" role="group" aria-label="By date">
+  <button type="button" data-filter="today" aria-pressed="true">Today</button>
+  <button type="button" data-filter="upcoming" aria-pressed="false">Due later</button>
+  <button type="button" data-filter="all" aria-pressed="false">All</button>
+  </div>
+  <div class="quick-filters" role="group" aria-label="By status">
+  <button type="button" data-filter="delivery" aria-pressed="false">Open orders</button>
+  <button type="button" data-filter="delivered" aria-pressed="false">Delivered</button>
+  <button type="button" data-filter="unpaid" aria-pressed="false">Unpaid</button>
+  </div>
+ </nav>
+ <div class="section-head"><h2 id="list-title">Due now</h2><p id="result-count"></p></div>
+ <section id="backup-nudge" aria-label="Backup suggestion" class="backup-nudge" hidden>
+  <p>Recent orders aren’t in a backup yet.</p>
+  <div><button id="backup-now" type="button">Back up orders</button><button id="backup-dismiss" type="button">Not now</button></div>
+ </section>
+ <section id="orders" aria-label="Orders list"></section>
+ </main>
+ <footer>
+  <div class="local"><span></span> Saved on this phone</div>
+ </footer>
+ <div class="dock"><button id="new-order" class="primary" type="button"><span aria-hidden="true">+</span> Add order</button><button id="quick-sale" class="secondary" type="button">Quick sale</button></div>
+</div>
+<div class="overlay" id="overlay" hidden>
+ <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <div class="grab" aria-hidden="true"></div>
+  <header><h2 id="panel-title" tabindex="-1"></h2><button id="close-panel" class="icon-btn" type="button" aria-label="Close">×</button></header>
+  <div id="panel-body"></div>
+ </div>
+</div>
+<div id="toast" role="status" hidden></div>
+</body></html>
