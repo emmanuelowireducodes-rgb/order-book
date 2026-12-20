@@ -1,0 +1,11 @@
+{
+  "name": "order-book-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "test:browser": "node test/shop-navigation.browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}
